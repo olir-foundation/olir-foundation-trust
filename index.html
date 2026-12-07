@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olir Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1650;--plum:#4b2a9c;--pink:#ec3b78;--sun:#ffb81c;--teal:#00a99d;--leaf:#8cc63f;--paper:#fff7ec;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:1.08rem/1.65 var(--body);color:var(--ink);background:var(--paper);min-height:100vh}
+/* Texture: paper grain (SVG noise) over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,9vw,6rem);font-weight:800}
+h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;margin-bottom:1rem}
+h3{font-size:1.35rem;font-weight:800}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 1.25rem}
+/* Nav */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem;flex-wrap:wrap}
+.logo{font:800 1.3rem var(--display);text-decoration:none}
+nav{display:flex;gap:.4rem;flex-wrap:wrap}
+nav a{font:500 .95rem var(--display);text-decoration:none;padding:.4rem .9rem;border-radius:99px}
+nav a:hover{background:#ffffff22}
+nav a[aria-current=page]{background:var(--sun);color:var(--ink)}
+nav a.give{background:var(--pink);color:#fff}
+/* Textures */
+.weave{background:
+ repeating-linear-gradient(45deg,#ffffff22 0 6px,transparent 6px 12px),
+ repeating-linear-gradient(-45deg,#00000014 0 6px,transparent 6px 12px)}
+.dots{background-image:radial-gradient(#00000030 22%,transparent 24%);background-size:14px 14px}
+.stripe{height:14px;background:repeating-linear-gradient(90deg,var(--pink) 0 60px,var(--sun) 60px 120px,var(--teal) 120px 180px,var(--leaf) 180px 240px,var(--plum) 240px 300px)}
+/* Hero */
+.hero{background:var(--pink);color:#fff;position:relative;overflow:hidden;padding:5rem 0 6rem}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-120px;border-radius:50%;background:var(--sun)}
+.hero::after{content:"";position:absolute;width:300px;height:300px;left:-80px;bottom:-130px;border-radius:50%;background:var(--teal)}
+.hero .wrap{position:relative;z-index:2}
+.hero p{max-width:34rem;margin:1.2rem 0 2rem;font-size:1.25rem}
+.btn{display:inline-block;font:800 1.05rem var(--display);padding:.9rem 1.6rem;border-radius:14px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.btn.alt{background:#fff;margin-left:.5rem}
+section{padding:4rem 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:-3rem;position:relative;z-index:3}
+.stat{padding:1.4rem;border:3px solid var(--ink);border-radius:18px;color:#fff;font-family:var(--display)}
+.stat b{display:block;font-size:2.6rem;font-weight:800}
+.stat:nth-child(1){background:var(--plum)}.stat:nth-child(2){background:var(--teal)}.stat:nth-child(3){background:var(--ink)}
+.band{background:var(--teal);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;align-items:start}
+.card{border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card .art{height:150px}
+.card .body{padding:1.2rem 1.3rem 1.5rem}
+.bar{height:14px;border-radius:9px;background:#0001;border:2px solid var(--ink);overflow:hidden;margin:.8rem 0 .3rem}
+.bar i{display:block;height:100%;background:var(--pink)}
+.small{font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+.team{display:flex;gap:1rem;flex-wrap:wrap}
+.person{width:150px;text-align:center}
+.person div{height:150px;border-radius:50%;border:3px solid var(--ink);margin-bottom:.5rem}
+.person img {width: 150px;height: 150px;border-radius: 50%;object-fit: cover;border: 3px solid var(--ink);margin-bottom: .5rem;}
+/* Donate */
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0 1.2rem}
+.chips input{position:absolute;opacity:0}
+.chips label{font:800 1.1rem var(--display);padding:.6rem 1.2rem;border:3px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer}
+.chips input:checked+label{background:var(--sun)}
+.chips input:focus-visible+label{outline:3px solid var(--pink);outline-offset:2px}
+form{display:grid;gap:1rem;max-width:560px}
+fieldset{border:0;padding:0}
+legend,label.f{font:800 1rem var(--display)}
+input[type=text],input[type=email],input[type=number]{width:100%;font:inherit;padding:.75rem .9rem;border:3px solid var(--ink);border-radius:12px;background:#fff}
+#msg{min-height:1.6rem;font-weight:600}
+footer{background:var(--ink);color:#fff;padding:2.5rem 0}
+.page{display:none}.page.on{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home">Olir Foundation</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About us</a><a href="#projects">Projects</a><a class="give" href="#donate">Donate</a>
+  </nav>
+</div></header>
+<div class="stripe"></div>
+
+<main>
+<!-- HOME -->
+<div class="page" id="home">
+  <div class="hero weave"><div class="wrap">
+    <h1>Trust Builds,<br>big change.</h1>
+    <p>We fund school meals, clean water and learning spaces in the communities that ask for them.</p>
+    <a class="btn" href="#donate">Donate now</a><a class="btn alt" href="#projects">See our projects</a>
+  </div></div>
+  <div class="wrap"><div class="stats">
+    <div class="stat"><b data-count="50">0</b>meals served</div>
+    <div class="stat"><b data-count="10">0</b>wells and taps built</div>
+    <div class="stat"><b data-count="1">0</b>learning centres open</div>
+  </div></div>
+  <section><div class="wrap">
+    <h2>Where your gift goes</h2>
+    <div class="cols">
+      <div><h3>Food</h3><p>Daily hot meals for children, cooked by local parents who are paid for the work.</p></div>
+      <div><h3>Water</h3><p>Hand-dug wells and taps, maintained by a village committee we train.</p></div>
+      <div><h3>Learning</h3><p>Classrooms, books and teacher stipends, so lessons keep going all year.</p></div>
+    </div>
+  </div></section>
+  <section class="band dots"><div class="wrap"><h2>Every donation is receipted.</h2><p>We publish how each month's gifts were spent. <a href="#donate">Make a gift</a>.</p></div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="about">
+  <section><div class="wrap">
+    <h1 style="font-size:clamp(2.2rem,7vw,4.5rem)">Who we are</h1>
+    <div class="cols" style="margin-top:2rem">
+      <div><h2>Our story</h2><p>Olir Foundation began with one kitchen and forty children. Today volunteers and local staff run programs in nine communities.</p></div>
+      <div><h2>Our promise</h2><p>Communities choose the project. We fund it, train people to run it, and report every cost in public.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <h1 style="font-size:clamp(2.2rem,7vw,4.5rem)">what We Dit</h1>
+    <div class="cols" style="margin-top:2rem">
+      <div><h2>Children's Education</h2><p>Providing Specialsed Skiil Development Training in Government School. </p></div>
+      <div><h2>Women Empowerment </h2><p></p></div>
+    </div>
+  </div></section>
+  <section class="band weave"><div class="wrap"><h2>Our team</h2>
+    <div class="team">
+      <div class="person"><img src="founder.jpeg"></div><span class="title">Founder</span><br>Pragash.M</div>
+      <div class="person"><div style="background:var(--pink)"></div>Name<br><span class="small">Programs</span></div>
+      <div class="person"><div style="background:var(--leaf)"></div>Name<br><span class="small">Finance</span></div>
+      <div class="person"><div style="background:var(--plum)"></div>Name<br><span class="small">Volunteers</span></div>
+      <div class="person"><div style="background:var(--plum)"></div>Name<br><span class="small">Volunteers</span></div>
+    </div></div></section>
+</div>
+
+<!-- PROJECTS -->
+<div class="page" id="projects">
+  <section><div class="wrap">
+    <h1 style="font-size:clamp(2.2rem,7vw,4.5rem)">Projects</h1>
+    <p style="margin:1rem 0 2rem">Pick one to fund directly.</p>
+    <div class="grid" id="projectGrid">Loading projects…</div>
+  </div></section>
+</div>
+
+<!-- DONATE -->
+<div class="page" id="donate">
+  <section><div class="wrap cols">
+    <div>
+      <h1 style="font-size:clamp(2.2rem,7vw,4.5rem)">Make a gift</h1>
+      <p style="margin-top:1rem">Pay securely by card. You will get a receipt by email.</p>
+      <div class="stripe" style="margin-top:2rem;border-radius:8px"></div>
+    </div>
+    <form id="donateForm" novalidate>
+      <fieldset><legend>How often?</legend>
+        <div class="chips">
+          <input type="radio" name="freq" id="f1" value="once" checked><label for="f1">Once</label>
+          <input type="radio" name="freq" id="f2" value="monthly"><label for="f2">Monthly</label>
+        </div></fieldset>
+      <fieldset><legend>Rupee</legend>
+        <div class="chips" id="amts">
+          <input type="radio" name="amt" id="a1" value="10"><label for="a1">1000</label>
+          <input type="radio" name="amt" id="a2" value="25" checked><label for="a2">2500</label>
+          <input type="radio" name="amt" id="a3" value="50"><label for="a3">5000</label>
+          <input type="radio" name="amt" id="a4" value="100"><label for="a4">10000</label>
+        </div>
+        <label class="f" for="custom">Or enter your own</label>
+        <input type="number" id="custom" min="1" step="1" inputmode="numeric">
+      </fieldset>
+      <div><label class="f" for="project">Fund</label>
+        <select id="project" style="width:100%;font:inherit;padding:.75rem;border:3px solid var(--ink);border-radius:12px;background:#fff">
+          <option value="general">Where it's needed most</option>
+        </select></div>
+      <div><label class="f" for="name">Full name</label><input type="text" id="name" autocomplete="name" required></div>
+      <div><label class="f" for="email">Email for your receipt</label><input type="email" id="email" autocomplete="email" required></div>
+      <button class="btn" type="submit" id="go">Continue to payment</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <b style="font-family:var(--display)">Olir Foundation</b>
+  <p class="small">Registered charity no. 000000 · @olirfoundation.org</p>
+</div></footer>
+
+<script>
+const API = ''; // same origin as server.js
+const art = ['linear-gradient(135deg,#ffb81c,#ec3b78)','linear-gradient(135deg,#00a99d,#8cc63f)','linear-gradient(135deg,#4b2a9c,#ec3b78)'];
+const fallback = [
+  {id:'meals',title:'School meals',summary:'Hot lunches for 300 children.',goal:5000,raised:3200},
+  {id:'water',title:'Village wells',summary:'Clean water for five villages.',goal:12000,raised:7400},
+  {id:'learning',title:'Learning centres',summary:'Books, desks and teacher stipends.',goal:8000,raised:2100}];
+
+// --- Router ---
+function route(){
+  const id = (location.hash||'#home').slice(1);
+  const page = document.getElementById(id) ? id : 'home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===page));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+page) );
+  document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.title = page[0].toUpperCase()+page.slice(1)+' · Olir Foundation';
+  window.scrollTo(0,0);
+  if(page==='home') countUp();
+}
+addEventListener('hashchange',route);
+
+// --- Home counters (one page-load moment) ---
+function countUp(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const end=+el.dataset.count, t0=performance.now();
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=end.toLocaleString();return}
+    (function tick(t){const k=Math.min((t-t0)/1200,1);el.textContent=Math.round(end*k).toLocaleString();if(k<1)requestAnimationFrame(tick)})(t0);
+  });
+}
+
+// --- Projects (from API, with fallback) ---
+async function loadProjects(){
+  let list=fallback;
+  try{const r=await fetch(API+'/api/projects');if(r.ok)list=await r.json()}catch(e){}
+  document.getElementById('projectGrid').innerHTML=list.map((p,i)=>{
+    const pct=Math.min(100,Math.round(p.raised/p.goal*100));
+    return `<article class="card"><div class="art ${i%2?'dots':'weave'}" style="background-color:#0000;background-image:${art[i%3]}"></div>
+    <div class="body"><h3>${p.title}</h3><p>${p.summary}</p>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p class="small">$${p.raised.toLocaleString()} raised of $${p.goal.toLocaleString()}</p>
+    <p style="margin-top:1rem"><a class="btn" href="#donate" data-fund="${p.id}">Fund this</a></p></div></article>`}).join('');
+  const sel=document.getElementById('project');
+  list.forEach(p=>sel.add(new Option(p.title,p.id)));
+  document.getElementById('projectGrid').addEventListener('click',e=>{const f=e.target.dataset.fund;if(f)sel.value=f});
+}
+
+// --- Donation form ---
+const form=document.getElementById('donateForm'), msg=document.getElementById('msg');
+document.getElementById('custom').addEventListener('input',()=>form.querySelectorAll('[name=amt]').forEach(r=>r.checked=false));
+form.addEventListener('change',e=>{if(e.target.name==='amt')document.getElementById('custom').value=''});
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); msg.textContent='';
+  const custom=+document.getElementById('custom').value;
+  const amount=custom||+(form.querySelector('[name=amt]:checked')||{}).value;
+  const name=form.name.value.trim(), email=form.email.value.trim();
+  if(!(amount>=1)) return msg.textContent='Enter an amount of $1 or more.';
+  if(!name) return msg.textContent='Enter your full name.';
+  if(!/^\S+@\S+\.\S+$/.test(email)) return msg.textContent='Enter a valid email address for your receipt.';
+  const btn=document.getElementById('go'); btn.disabled=true; msg.textContent='Preparing secure payment…';
+  try{
+    const r=await fetch(API+'/api/donations',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({amount,name,email,frequency:form.freq.value,project:document.getElementById('project').value})});
+    const d=await r.json(); if(!r.ok) throw new Error(d.error||'Payment could not start.');
+    location.href=d.url;
+  }catch(err){msg.textContent=err.message+' Try again, or email us.';btn.disabled=false}
+});
+if(location.search.includes('thanks=1')){location.hash='#donate';msg.textContent='Thank you. Your receipt is on its way.'}
+
+loadProjects(); route();
+</script>
+</body>
+</html>
